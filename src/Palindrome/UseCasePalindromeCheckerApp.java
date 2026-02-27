@@ -1,22 +1,22 @@
 package Palindrome;
-import java.util.LinkedList;
+
 public class UseCasePalindromeCheckerApp {
+
     public static void main(String[] args) {
-String input = "level";
-LinkedList<Character> List = new LinkedList<>();
-for (char ch : input.toCharArray()) {
-    List.add(ch);
-}
-boolean isPalindrome = true;
-while (List.size()>1){
-    char first = List.removeFirst();
-    char last = List.removeLast();
-    if (first != last){
-        isPalindrome = false;
-        break;
-    }
-}
+        String input = "madam";   // removed leading space
+        boolean isPalindrome = check(input, 0, input.length() - 1);
+
         System.out.println("Input = " + input);
         System.out.println("Is palindrome? = " + isPalindrome);
+    }
+
+    private static boolean check(String s, int start, int end) {
+        if (start >= end)
+            return true;
+
+        if (s.charAt(start) != s.charAt(end))
+            return false;
+
+        return check(s, start + 1, end - 1);
     }
 }
