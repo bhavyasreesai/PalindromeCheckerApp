@@ -1,22 +1,19 @@
 package Palindrome;
-
+import java.util.Scanner;
 public class UseCasePalindromeCheckerApp {
 
     public static void main(String[] args) {
-        String input = "madam";   // removed leading space
-        boolean isPalindrome = check(input, 0, input.length() - 1);
-
-        System.out.println("Input = " + input);
-        System.out.println("Is palindrome? = " + isPalindrome);
+  Scanner sc =new Scanner(System.in);
+  String input = sc.nextLine().trim();
+  String normalized = input.replaceAll("\\s",  "").toLowerCase();
+  boolean isPalindrome = true;
+  for (int i =0;i< normalized.length() / 2;i++) {
+      if(normalized.charAt(i) != normalized.charAt( normalized.length() - 1 - i)){
+    isPalindrome = false;
+    break;
+        }
     }
-
-    private static boolean check(String s, int start, int end) {
-        if (start >= end)
-            return true;
-
-        if (s.charAt(start) != s.charAt(end))
-            return false;
-
-        return check(s, start + 1, end - 1);
-    }
+    System.out.println("Is palindrome? = " + isPalindrome);
+    sc.close();
+}
 }
